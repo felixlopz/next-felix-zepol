@@ -4,8 +4,9 @@ import { cookies } from "next/headers";
 
 import { COOKIE_NAME } from "./constants";
 
-// Se puede sobreescribir con MADELAINE_ANSWER sin tocar el código.
-const ANSWER = process.env.MADELAINE_ANSWER ?? "dulce de leche";
+// Se puede sobreescribir con MADELINE_ANSWER sin tocar el código.
+const ANSWER =
+  process.env.MADELINE_ANSWER ?? process.env.MADELAINE_ANSWER ?? "dulce de leche";
 
 // "Dulce  de Leche!" -> "dulce de leche"
 const normalize = (value: string) =>
@@ -29,7 +30,7 @@ export async function unlock(_prevState: string | null, formData: FormData) {
     httpOnly: true,
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",
-    path: "/madelaine",
+    path: "/madeline",
     maxAge: 60 * 60 * 24 * 30,
   });
 
@@ -38,5 +39,5 @@ export async function unlock(_prevState: string | null, formData: FormData) {
 
 export async function lock() {
   const cookieStore = await cookies();
-  cookieStore.delete({ name: COOKIE_NAME, path: "/madelaine" });
+  cookieStore.delete({ name: COOKIE_NAME, path: "/madeline" });
 }

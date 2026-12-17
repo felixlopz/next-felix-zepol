@@ -1,4 +1,10 @@
-import { Anton, Montserrat, Righteous, Space_Mono } from "next/font/google";
+import { Anton, Jost, Montserrat, Righteous, Space_Mono } from "next/font/google";
+
+export const jost = Jost({
+  weight: ["300", "400", "500", "600"],
+  subsets: ["latin"],
+  display: "swap",
+});
 
 export const righteous = Righteous({
   weight: "400",
